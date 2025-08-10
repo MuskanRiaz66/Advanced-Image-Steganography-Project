@@ -1,0 +1,242 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Image Steganography</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="navbar">
+  <div class="navbar-content">
+   <i class="fa-solid fa-shield"></i>
+    <div class="nav-text">
+      <h1>Advanced Image Steganography</h1>
+      <p>Conceal . Encrypt . Reveal .</p>
+    </div>
+
+  </div>
+</div>
+
+ <div class="content">
+
+    <div class="button-row">
+  <button class="tab-btn active" onclick="showSection('encode')">Encode</button>
+  <button class="tab-btn" onclick="showSection('decode')">Decode</button>
+  <button class="tab-btn" onclick="showSection('about')">About</button>
+</div>
+    </div> 
+
+    <section class="encode-section">
+  <div class="encode-container">
+    <h2>
+      <i class="fa-solid fa-lock"></i>
+      How to Encode Secret Messages
+    </h2>
+
+    <div class="encode-steps">
+      <p><span class="step-number">1.</span> <strong>Choose Your Image:</strong> Upload PNG, JPG, JPEG, BMP, or GIF.</p>
+      <p><span class="step-number">2.</span> <strong>Write Your Secret:</strong> Type your message — text, password, or data.</p>
+      <p><span class="step-number">3.</span> <strong>Add Security:</strong> Toggle encryption ON and set a strong password.</p>
+      <p><span class="step-number">4.</span> <strong>Generate & Download:</strong> Your image will contain the hidden message.</p>
+    </div>
+
+    <div class="encode-tip">
+      <i class="fa-solid fa-lightbulb"></i>
+      <strong>Tip:</strong> The output image looks exactly the same but secretly contains your data!
+    </div>
+  </div>
+
+  <div class="image-upload-section">
+    <div class="upload-header">
+      <i class="fa-solid fa-eye"></i>
+      <h2>Select Image</h2>
+    </div>
+    <p>Choose an image to hide your secret message in</p>
+
+    <div class="upload-box">
+      <i class="fa-solid fa-image"></i>
+      <div class="upload-box-header">
+        <h3>Upload an image</h3>
+      </div>
+      <p>Drag and drop an image file, or click to browse</p>
+      <p>Supports PNG, JPG, JPEG, BMP, GIF (max 50MB)</p>
+    </div>
+  </div>
+
+  <div class="secret-message-container">
+    <h2>Secret Message</h2>
+    <p>Enter the text you want to hide in the image</p>
+
+    <div class="message-input-box" contenteditable="true" spellcheck="false">
+      Type your secret message here...
+    </div>
+
+    <div class="encryption-options">
+      <div class="left-group">
+        <i class="fa-solid fa-lock"></i>
+        <span class="left-option">Encryption</span>
+      </div>
+      <div class="char-count">0 characters</div>
+    </div>
+  </div>
+
+  <div class="action-bar">
+    <div class="encode-label">Encode Message</div>
+    <button class="reset-btn">Reset</button>
+  </div>
+</section>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////////////// -->
+
+
+<section class="decode-section">
+
+  <div class="decode-container">
+    <h2>
+      <i class="fa-solid fa-lock-open"></i>
+      How to Decode Hidden Messages
+    </h2>
+    <div class="decode-steps">
+      <p><span class="step-number">1.</span> <strong>Upload Image:</strong> Select an image that contains a hidden message.</p>
+      <p><span class="step-number">2.</span> <strong>Extract Data:</strong> Click "Decode Message" to reveal hidden content.</p>
+      <p><span class="step-number">3.</span> <strong>Enter Password:</strong> If encrypted, you'll be prompted for the password.</p>
+      <p><span class="step-number">4.</span> <strong>Access Secret:</strong> Copy the revealed message or save it securely.</p>
+    </div>
+    <div class="fast">
+      <i class="fa-solid fa-bolt"></i>
+      <strong>Fast:</strong> Decoding happens instantly — no server uploads required!
+    </div>
+  </div>
+
+  <div class="image-upload-sectionn">
+    <div class="upload-headerr">
+      <i class="fa-solid fa-eye"></i>
+      <h2>Select Encoded Image</h2>
+    </div>
+    <p>Choose an image that contains a hidden message</p>
+
+    <div class="upload-boox">
+      <i class="fa-solid fa-image"></i>
+      <div class="upload-boox-header">
+        <h3>Upload an image</h3>
+      </div>
+      <p>Drag and drop an image file, or click to browse</p>
+      <p>Supports PNG, JPG, JPEG, BMP, GIF (max 50MB)</p>
+    </div>
+  </div>
+
+  <div class="action-barr">
+    <div class="decode-label">Decode Message</div>
+    <button class="reset-btnn">Reset</button>
+  </div>
+
+</section>
+
+<!-- /////////////////////////////////////////////////////////////////////////////////////////// -->
+
+
+  <section class="details-section">
+  <div class="stego-info">
+      <h2><span><i class="fas fa-shield" style="color: aqua;"></i></span> What is Steganography?</h2>
+      <p>Steganography is the ancient art of hiding information in plain sight. Unlike encryption which scrambles data, 
+          steganography conceals the very existence of secretmessages by embedding them within ordinary-looking files like images.</p>
+  </div>
+
+  <div class="tech-info">
+      <h2><span><i class="fas fa-gear" style="color: aqua;"></i></span> How Our Technology Works</h2>
+  <p>A deep dive into the technical implementation</p>
+   
+  <h3> <span><i class="fa-solid fa-magnifying-glass"></i></span>LSB Steganography</h3>
+      <p>We use Least Significant Bit (LSB) substitution - the most reliable steganographic technique. Each pixel in an image has red, green, 
+          and blue values from 0-255. By modifying only the last bit of each color channel, we can hide data while keeping visual
+           changes imperceptible (less than 0.4% difference).</p>
+
+
+  <div class="rgb-example">
+    <p><strong>Original:</strong> RGB(254, 162, 89)</p>
+    <p><strong>Modified:</strong> RGB(255, 163, 88)</p>
+     <p><strong class="label">Human eye:</strong> <span class="no-diff">No difference! 🎯</span></p>
+  </div>
+           
+
+  <div class="encryption-info">
+      <h3> <span><i class="fa-solid fa-lock"></i></span>AES-256 Encryption Layer</h3>
+      <p>Before hiding your message, we optionally encrypt it using AES-256 in CBC mode with PBKDF2 key derivation (100,000 iterations).
+       This adds an extra layer of protection - even if someone suspects steganography,they still need your password to decrypt the message.</p>
+
+  </div>
+
+  <div class="process-flow">
+      <p>Message → Encrypt → Embed → Image</p>
+      <p>Image → Extract → Decrypt → Message</p>
+      <p class="protection-note">Double protection! <span><i class="fa-solid fa-shield-halved"></i></span></p>
+  </div>
+
+  <div class="pro-tip-box">
+      <p><span><i class="fa-solid fa-bolt"></i></span><strong>Pro Tip:</strong>The capacity of an image depends on its pixel count. A 1920×1080 image can hide approximately 777KB of data,
+           while maintaining perfect visual fidelity.That's enough for novels, documents, or even small files!</p>
+  </div>
+
+  </div>
+
+  <div class="container">
+      <h2><span><i class="fas fa-key" style="color: aqua;"></i> </span>Advanced Features</h2>
+      <p>Enterprise-grade capabilities in a simple interface</p>
+
+      <h3><span><i class="fas fa-shield" style="color: aqua;"></i></span>Military-Grade Security</h3>
+      <p>AES-256 encryption with PBKDF2 key derivation ensures your secrets stay secret.</p>
+
+      <h3><span><i class="fas fa-eye" style="color: aqua;"></i></span>Invisible to Detection</h3>
+      <p>Messages are hidden in the least significant bits of pixels - completely undetectable to the naked eye.</p>
+
+      <h3><span><i class="fas fa-image" style="color: aqua;" ></i></span>Multiple Formats</h3>
+      <p>Support for PNG, JPG, JPEG, BMP, and GIF images of any size. Larger images can hide more data.</p>
+
+      <h3><span><i class="fas fa-gear" style="color: aqua;"></i></span>Advanced Algorithms</h3>
+      <p>Implements proven LSB (Least Significant Bit) steganography with cryptographic integrity.</p>
+
+      <h3><span><i  class="fas fa-bolt" style="color: aqua;" ></i></span>Real-time Processing</h3>
+      <p>Fast encoding and decoding - no server uploads required. Everything happens in your browser.</p>
+
+      <h3><span><i class="fas fa-file" style="color: aqua;"></i></span>Metadata Preservation</h3>
+      <p>Original image properties and quality are maintained while hiding your secret data.</p>
+
+  </div>
+
+
+  <div class="container">
+      <h2><i class="fas fa-users" style="color: aqua;"></i>Real-World Applications</h2>
+      <h3>Where steganography makes a difference</h3>
+
+      <ul class="applications-list">
+         <li>🕵️ Secure communication in sensitive environments</li>
+          <li>📝 Hidden backup of important passwords or keys</li>
+          <li>🎨 Digital watermarking for copyright protection</li>
+          <li>🔐 Covert file transfer without raising suspicion</li>
+          <li>📸 Adding metadata that survives image sharing</li>
+          <li>🎯 Educational demonstrations of cryptography</li>
+      </ul>
+  </div>
+
+
+  <div class="container-2">
+      <h2><i class="fa-solid fa-clock-rotate-left" style="color: aqua;"></i>A Brief History</h2>
+      <p>Steganography dates back to 440 BC when Histiaeus tattooed a message on his slave's scalp, let the hair grow back, and sent
+           him as a messenger. During WWII, spies used invisible ink and microdots.</p>
+      <p>Today's digital steganography leverages the complexity of digital media files. Our implementation follows modern cryptographic
+           standards while maintaining the time-tested principle of security through obscurity, backed by mathematics.</p>
+  </div>
+</section>
+
+<footer>
+    <div class="footer-note">Built with 💙 for 🌍 by Abu Zar Mishwani</div>
+</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
